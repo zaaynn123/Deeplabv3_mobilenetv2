@@ -1,0 +1,7 @@
+torch>=2.1
+segmentation-models-pytorch>=0.5
+albumentations>=2.0
+datasets>=3.0
+numpy
+pillow
+tqdm

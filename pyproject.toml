@@ -1,0 +1,18 @@
+[project]
+name = "deeplabv3-mobilenetv2"
+version = "1.0.0"
+description = "DeepLabV3 with a MobileNetV2 backbone for road-scene semantic segmentation"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+extend-exclude = ["*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]

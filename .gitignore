@@ -1,0 +1,19 @@
+# Training output
+checkpoints/
+predictions/
+*.pth
+*.pt
+
+# Python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Notebooks and editors
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

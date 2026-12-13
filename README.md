@@ -3,7 +3,7 @@
 [![tests](https://github.com/zaaynn123/Deeplabv3_mobilenetv2/actions/workflows/tests.yml/badge.svg)](https://github.com/zaaynn123/Deeplabv3_mobilenetv2/actions/workflows/tests.yml)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zaaynn123/Deeplabv3_mobilenetv2/blob/master/DeeplabV3_MobileNetV2_Colab.ipynb)
 
-Pixel-level scene understanding for an autonomous vehicle. A **DeepLabV3** network with a lightweight **MobileNetV2** backbone labels every pixel of a street image as one of 11 classes (road, sidewalk, car, person and more), trained with **Dice loss** on Cityscapes.
+Pixel-level scene understanding for an autonomous vehicle. A **DeepLabV3** network with a lightweight **MobileNetV2** backbone labels every pixel of a street image as one of 11 classes (road, sidewalk, car, person and more), trained with **Dice loss** on Cityscapes, reaching **75.8 % mean IoU** on the validation set.
 
 MobileNetV2 keeps the model small and fast enough for embedded hardware, while DeepLabV3's atrous spatial pyramid pooling (ASPP) captures context at several scales.
 
@@ -33,6 +33,32 @@ The dataset stores these as pixel values 1–11, with 0 for unlabelled pixels. T
 | Evaluation input | Whole image at 1024 × 512, aspect ratio kept |
 | Metrics | Mean IoU over classes and pixel accuracy, from a confusion matrix over the whole validation set |
 | Mixed precision | Automatic on GPU |
+
+## Results
+
+Trained for 20 epochs on all 2,975 training images; evaluated on the 500 validation images at 1024 × 512.
+
+| Metric | Validation |
+|---|---|
+| **Mean IoU** | **75.8 %** |
+| Pixel accuracy | 93.5 % |
+
+| Class | IoU | Class | IoU |
+|---|---|---|---|
+| road | 96.0 % | sky | 90.7 % |
+| sidewalk | 72.9 % | person | 69.1 % |
+| building | 87.4 % | car | 88.7 % |
+| signboard | 48.2 % | htv | 70.1 % |
+| vegetation | 87.6 % | cycle | 66.8 % |
+| terrain | 55.7 % | | |
+
+![Validation images, ground truth and predictions](docs/predictions.jpg)
+
+Large, frequent classes such as road, car, building and sky are segmented accurately. Thin or rare objects are harder: signboards and poles cover few pixels and are often only partly found, and terrain is easily confused with vegetation and sidewalk.
+
+![Training curves](docs/training_curves.png)
+
+Training and validation loss fall together, so the model is not overfitting. Validation mIoU was still rising at epoch 20, so longer training would likely improve it further.
 
 ## Usage
 
